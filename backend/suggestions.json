@@ -1,0 +1,27 @@
+{
+  "Academic Stress": [
+    "Break your syllabus into small, manageable tasks.",
+    "Take a 5-minute breathing break before studying.",
+    "Revise using active recall methods."
+  ],
+  "Anxiety": [
+    "Practice slow breathing: 4-4-6 pattern.",
+    "Try grounding techniques like naming five things you see."
+  ],
+  "Sadness": [
+    "Talk to someone you trust about your feelings.",
+    "Write down what is hurting you and reflect gently."
+  ],
+  "Burnout": [
+    "Take short breaks after long study sessions.",
+    "Reduce unnecessary commitments if possible."
+  ],
+  "General": [
+    "Drink a glass of water and take a short walk.",
+    "Try journaling for 5 minutes to clear your mind."
+  ],
+  "Crisis": [
+    "Immediately contact your counselor or emergency services.",
+    "Stay with a trusted person and seek immediate help."
+  ]
+}

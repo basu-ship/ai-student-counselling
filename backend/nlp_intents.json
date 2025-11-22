@@ -1,0 +1,175 @@
+[
+  {
+    "intent": "greeting",
+    "category": "small_talk",
+    "risk": "low",
+    "examples": [
+      "hi",
+      "hello",
+      "hey there",
+      "good morning",
+      "good evening"
+    ],
+    "default_responses": [
+      "Hi, I’m your student counseling assistant. How are you feeling right now?",
+      "Hello, I’m here to listen. What’s on your mind today?"
+    ]
+  },
+  {
+    "intent": "goodbye",
+    "category": "small_talk",
+    "risk": "low",
+    "examples": [
+      "bye",
+      "see you",
+      "thanks that's all",
+      "talk to you later"
+    ],
+    "default_responses": [
+      "Take care of yourself. If you ever feel overwhelmed, you can come back and share again.",
+      "I’m glad you reached out today. Wishing you some calm and kindness ahead."
+    ]
+  },
+  {
+    "intent": "academic_stress",
+    "category": "academic",
+    "risk": "medium",
+    "examples": [
+      "i am stressed about exams",
+      "i cant handle study pressure",
+      "too much syllabus",
+      "i am scared of failing",
+      "college workload is too much"
+    ],
+    "default_responses": [
+      "Exam and study pressure can feel very heavy. We can break it into smaller, manageable steps and also take care of your rest and health.",
+      "You’re not alone in feeling this way about your studies. Let’s look at what’s stressing you the most and find one small step you can take."
+    ]
+  },
+  {
+    "intent": "anxiety",
+    "category": "emotion",
+    "risk": "medium",
+    "examples": [
+      "i feel anxious all the time",
+      "i have panic attacks",
+      "my heart races and i cant breathe",
+      "i overthink everything",
+      "i feel very nervous without reason"
+    ],
+    "default_responses": [
+      "Anxiety can be very uncomfortable, both in your body and your thoughts. We can look at grounding skills and also see what might be triggering it.",
+      "Thank you for sharing how anxious you feel. Your feelings are valid, and there are skills and supports that can make this easier to handle."
+    ]
+  },
+  {
+    "intent": "sadness",
+    "category": "emotion",
+    "risk": "medium",
+    "examples": [
+      "i feel very sad",
+      "i cry for no reason",
+      "i feel empty inside",
+      "i dont enjoy anything",
+      "i just feel low"
+    ],
+    "default_responses": [
+      "It sounds like you’ve been carrying a lot of sadness. You deserve space to talk about what’s behind these feelings.",
+      "Feeling empty or low for many days can be really hard. I’m here to listen, and reaching out for support is a strong step."
+    ]
+  },
+  {
+    "intent": "loneliness",
+    "category": "social",
+    "risk": "medium",
+    "examples": [
+      "i feel lonely",
+      "no one understands me",
+      "i dont have friends",
+      "i feel left out",
+      "i feel alone even in a crowd"
+    ],
+    "default_responses": [
+      "Loneliness can be very painful, especially when it feels like others don’t see you. We can talk about where you feel most alone and explore small ways to connect.",
+      "You’re not strange for feeling lonely. Many students experience this, and there are gentle steps to build more meaningful connections."
+    ]
+  },
+  {
+    "intent": "self_esteem",
+    "category": "self",
+    "risk": "medium",
+    "examples": [
+      "i hate myself",
+      "i am useless",
+      "i am not good enough",
+      "everyone is better than me",
+      "i always fail"
+    ],
+    "default_responses": [
+      "It hurts to think about yourself in such a harsh way. These thoughts often come from pain, not from the truth about your worth.",
+      "You deserve kinder words than the ones your mind is using right now. We can gently explore where these beliefs came from and how to challenge them."
+    ]
+  },
+  {
+    "intent": "family_pressure",
+    "category": "family",
+    "risk": "medium",
+    "examples": [
+      "my parents put too much pressure on me",
+      "family expectations are killing me",
+      "i cant make my parents happy",
+      "my family doesnt understand me"
+    ],
+    "default_responses": [
+      "Family pressure can feel suffocating, especially when you care about them. It’s okay to talk about how their expectations affect you.",
+      "You’re allowed to have your own limits and dreams, even when family members see things differently. We can think together about safer ways to communicate this."
+    ]
+  },
+  {
+    "intent": "relationship_issues",
+    "category": "relationships",
+    "risk": "medium",
+    "examples": [
+      "i had a breakup",
+      "my partner left me",
+      "i fight a lot with my boyfriend",
+      "my girlfriend ignores me",
+      "i feel insecure in my relationship"
+    ],
+    "default_responses": [
+      "Relationship pain can be very intense, especially during college years. Your feelings are valid, and it’s okay to grieve or feel confused.",
+      "Conflicts and breakups can shake your confidence. We can talk about what happened and how you can take care of yourself right now."
+    ]
+  },
+  {
+    "intent": "burnout",
+    "category": "stress",
+    "risk": "medium",
+    "examples": [
+      "i am exhausted",
+      "i feel burned out",
+      "i dont have energy for anything",
+      "i am tired all the time"
+    ],
+    "default_responses": [
+      "Constant exhaustion can be a sign of burnout. Your mind and body might be asking for real rest and support.",
+      "It sounds like you’ve been pushing yourself for a long time. Let’s look at what you can reduce or delegate, and how to bring in some rest without guilt."
+    ]
+  },
+  {
+    "intent": "crisis_self_harm",
+    "category": "crisis",
+    "risk": "urgent",
+    "examples": [
+      "i want to die",
+      "i want to end my life",
+      "i am going to kill myself",
+      "i want to disappear forever",
+      "life is not worth living"
+    ],
+    "default_responses": [
+      "I’m really glad you told me this. Your safety is the most important thing right now. Please reach out immediately to your college counselor, a trusted adult, or local emergency/helpline.",
+      "These thoughts are very serious, and you should not face them alone. If you can, move away from anything you could use to harm yourself and contact a counselor or emergency service in your area."
+    ]
+  }
+]

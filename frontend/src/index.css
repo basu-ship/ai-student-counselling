@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-900 text-slate-100;
+}
+
+.chat-scroll::-webkit-scrollbar { width: 8px; }
+.chat-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 6px; }
+/* --- Light mode overrides (simple) --- */
+.light-mode body,
+.light-mode .bg-slate-900\/60 {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+/* Example override for the main chat panel when light mode enabled */
+.light-mode .bg-slate-900\/60 {
+  background: rgba(255,255,255,0.9) !important;
+  border-color: rgba(15,23,42,0.08) !important;
+}
+
+/* Buttons/text overrides inside light mode */
+.light-mode .text-slate-400 { color: #475569 !important; }
+.light-mode .bg-slate-800 { background: #f1f5f9 !important; color: #0f172a !important; }
+.light-mode .bg-slate-700 { background: #e2e8f0 !important; color: #0f172a !important; }
