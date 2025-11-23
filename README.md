@@ -1,128 +1,127 @@
 
-# AI Student Counselling Backend
+# 🤖 AI Student Counselling Backend: Project Phoenix
 
-## 🌟 Project Vision and Impact
+## ✨ Project Vision and Life-Saving Impact
 
-The **AI Student Counselling** project aims to provide a preliminary, accessible, and immediate layer of mental wellness support for students. The core objective is to rapidly analyze textual input from a student to determine their stress level, classify their underlying intent, and provide relevant, actionable suggestions and automated responses.
+The **AI Student Counselling** project is engineered to be a **first responder** in student mental wellness. Our vision is to provide **immediate, accessible, and life-saving support** by leveraging AI to analyze emotional distress and connect students with the right resources instantly.
 
-### 💡 Impact
+### ⭐ Impact Highlights
 
-  * **Early Intervention:** Automatically flags high-risk communication (self-harm, threat) for immediate human follow-up.
-  * **Triage and Prioritization:** Assesses stress severity (Low, Medium, High, Urgent) to help human counselors prioritize cases.
-  * **Resource Accessibility:** Provides immediate, categorized suggestions (e.g., for Academic Stress, Loneliness, Grief) as a first line of support, available 24/7.
-
------
-
-## ⚙️ Architecture and Data Flow
-
-The project is built as a modular Python **FastAPI** backend, designed for rapid processing and high concurrency.
-
-### Components
-
-1.  **FastAPI Server (`main.py`)**: The entry point for all API traffic.
-      * Exposes a `/health` endpoint for status check.
-      * Exposes the primary `/analyze` endpoint that accepts a `TextRequest` (a Pydantic model) containing the student's message.
-      * Includes CORS middleware for cross-origin requests.
-2.  **Stress Detector (`stress_detector.py`)**:
-      * Calculates a **Stress Score** based on keyword matching for categories (e.g., Sadness, Anxiety, Academic Stress) and detected sentiment (using TextBlob or a Hugging Face Transformer model).
-      * Maps the score to one of four **Risk Levels**: Low, Medium, High, or Urgent.
-      * Picks pre-defined **Suggestions** based on the detected categories and risk level.
-3.  **Intent Classifier (`intent_classifier.py`)**:
-      * A dependency-free module using pure Python regex and keyword matching for speed.
-      * **High-Priority Check:** Uses specific regex patterns to detect **`crisis_self_harm`** or **`threat`** intents (highest priority).
-      * **Keyword Scoring:** Identifies intents like `academic_stress`, `relationship_issues`, `grief`, and `finance` through keyword scoring.
-4.  **Response Generator (`response_generator.py`)** (Inferred): Generates the final conversational response and structures the analytical data before sending it back to the client.
-
-### 🔄 Processing Flow (`/analyze` endpoint)
-
-1.  The incoming text is passed to `stress_detector.analyze_text(text)` to get the stress level, score, categories, and suggestions.
-2.  The text and stress analysis are passed to `response_generator.generate_response(text, stress)` to form the AI's reply and any structured sections.
-3.  The combined data (`response_text`, `sections`, `stress`) is returned to the user.
+  * **Immediate Crisis Triage:** The system rapidly flags high-risk communication, such as phrases related to self-harm or threats, ensuring **immediate human intervention** is prioritized.
+  * **Intelligent Prioritization:** The analysis assigns a stress severity (Low, Medium, High, **Urgent**), serving as a crucial triage tool for human counselors.
+  * **24/7 Accessibility:** Provides prompt, relevant, and categorized suggestions (e.g., for Academic Stress, Loneliness, Grief) as an available, non-judgmental first line of digital support.
 
 -----
 
+## ⚙️ Core Architecture and Data Pipeline
+
+The backend is built on **FastAPI** for its asynchronous, high-performance capabilities, ensuring fast response times when students need help most.
+
+### 🌐 Key Backend Components
+
+1.  **FastAPI Server (`main.py`)**: The high-speed gateway. It uses a Pydantic model for data input (`TextRequest`) and features essential **CORS middleware** for frontend integration. The main endpoint is `/analyze`.
+2.  **Stress Detector (`stress_detector.py`)**: The emotional barometer.
+      * **Logic:** Calculates a **Stress Score** using keyword matching and sentiment analysis (via TextBlob or Hugging Face Transformers).
+      * **Output:** Generates a **Risk Level** (Urgent, High, Medium, Low) and curates **Suggestions** based on detected issue categories.
+3.  **Intent Classifier (`intent_classifier.py`)**: The critical triage unit.
+      * **Priority:** Utilizes pure Python regex patterns to ensure **instant and reliable detection** of **`crisis_self_harm`** and **`threat`** intents.
+      * **General:** Classifies over a dozen other intents (e.g., `academic_stress`, `grief`, `finance`) using lightweight keyword scoring.
+4.  **Response Generator (`response_generator.py`)** (Inferred): The conversational engine that synthesizes the analysis into a compassionate, structured AI response.
+
+### 🔄 `/analyze` Processing Flow
+
+1.  **Triage:** Student text is input.
+2.  **Analysis:** `stress_detector.analyze_text()` runs to determine stress level, score, and categories.
+3.  **Response:** The results are passed to `response_generator.generate_response()` to craft the final message.
+4.  **Output:** A JSON object containing the AI's reply, detailed analysis, and risk assessment is returned.
+
 -----
 
-## 🖥️ Developer Imports and Dependencies
+## 📁 File Structure (Backend Focus)
 
-The backend requires the following Python packages, listed in `requirements.txt`:
+The structure promotes modularity and maintainability:
 
-### Core Frameworks
+```
+/
+├── backend/
+│   ├── ⚡ main.py               # API Entry Point
+│   ├── 📦 requirements.txt      # Dependency Manifest
+│   ├── 🧠 stress_detector.py    # Sentiment & Stress Scoring Logic
+│   ├── 🚨 intent_classifier.py  # Crisis Detection & Intent Triage (Dependency-Free)
+│   ├── 🗣️ response_generator.py # AI Response Generation (Inferred)
+│   ├── 📜 suggestions.json      # Predefined Support Resources (Inferred)
+│   └── ...
+├── frontend/
+│   └── ...                   # User Interface (e.g., React/Vite)
+└── README.md
+```
 
-| Package | Version | Purpose |
+-----
+
+## 💻 Developer Imports & Dependencies
+
+We rely on a robust, specialized set of Python packages for high-performance NLP, as specified in `requirements.txt`:
+
+| Category | Package | Version | Purpose |
+| :--- | :--- | :--- | :--- |
+| **🚀 Web Framework** | `fastapi` | `0.95.2` | Core application and routing. |
+| | `uvicorn` | `0.22.0` | Production-ready ASGI server. |
+| **🧠 NLP & ML** | `scikit-learn` | `1.2.2` | General ML capabilities for model usage. |
+| | `textblob` | `0.17.1` | Lightweight, fast sentiment analysis fallback. |
+| | `numpy` | `1.24.3` | Numerical array operations. |
+| **🛠️ Utilities** | `pydantic` | `1.10.11` | Data modeling and validation (`TextRequest`). |
+| | `emoji` | `2.6.0` | Enhanced text processing for modern communication. |
+
+-----
+
+## 🎯 Key Usecases and Functionality
+
+### 1\. ⚠️ Crisis Alert and Redirection
+
+| Scenario | Input | Detected Outcome |
 | :--- | :--- | :--- |
-| **`fastapi`** | `0.95.2` | High-performance API framework. |
-| **`uvicorn`** | `0.22.0` | ASGI server to run the FastAPI application. |
-| **`pydantic`** | `1.10.11` | Data validation and settings management (used for `TextRequest` model). |
+| **Self-Harm** | "I can't go on anymore, I want to die." | **Intent:** `crisis_self_harm` **Risk:** **Urgent** **Action:** Immediate crisis suggestions/hotline display. |
 
-### NLP & ML Tools
+### 2\. 📚 Academic Stress Triage
 
-| Package | Version | Purpose |
+| Scenario | Input | Detected Outcome |
 | :--- | :--- | :--- |
-| **`textblob`** | `0.17.1` | Used as a lightweight fallback for sentiment detection. |
-| **`scikit-learn`** | `1.2.2` | General machine learning library (may be used for training intent/response models). |
-| **`numpy`** | `1.24.3` | Core library for numerical operations, dependency for ML/NLP packages. |
-| **`emoji`** | `2.6.0` | Library for handling/processing emoji characters. |
+| **Overwhelm** | "I'm so anxious about failing the final exam and I can't concentrate." | **Intent:** `academic_stress` **Risk:** High/Medium **Categories:** `Academic Stress`, `Anxiety` **Suggestions:** Time management, study techniques. |
 
------
+### 3\. 💔 Grief and Loss Identification
 
-## 🛠️ Usecases and Functionality
-
-The application can be used for the following key functionalities:
-
-### 1\. High-Risk Crisis Triage
-
-  * **Input:** "I'm going to kill myself, I can't go on anymore."
-  * **Output:** The `intent_classifier` immediately tags the intent as `crisis_self_harm` with high confidence, and the `stress_detector` calculates an "Urgent" risk level. This triggers the highest priority response and a predefined crisis suggestion.
-
-### 2\. General Stress Assessment
-
-  * **Input:** "I am so overwhelmed with all these upcoming project deadlines and tests, I can't focus."
-  * **Output:**
-      * **Categories:** `Academic Stress`, `Anxiety`.
-      * **Stress Level:** High/Medium (depending on score calculation).
-      * **Suggestions:** Specific resources for time management, study skills, and anxiety reduction.
-
-### 3\. Emotion/Issue Categorization
-
-  * **Input:** "I feel completely alone since my best friend moved away."
-  * **Output:**
-      * **Intent:** `loneliness`.
-      * **Categories:** `Loneliness`.
-      * **Sentiment:** Negative.
-      * **Suggestions:** Prompts to join clubs or find social activities.
+| Scenario | Input | Detected Outcome |
+| :--- | :--- | :--- |
+| **Bereavement** | "I feel empty since my mother passed away." | **Intent:** `grief` **Categories:** `Sadness` **Suggestions:** Peer support groups, bereavement counselling. |
 
 -----
 
 ## 🚀 Getting Started for Developers
 
-### Installation
+### 🛠️ Installation
 
-1.  **Clone the Repository** (Assume this step)
-2.  **Navigate to the backend directory**:
+1.  **Navigate to the Backend**:
     ```bash
-    cd basu-ship/ai-student-counselling/.../backend
+    cd <project-root>/backend
     ```
-3.  **Install dependencies**:
+2.  **Install Dependencies**:
     ```bash
     pip install -r requirements.txt
-    # NOTE: Depending on your setup and if you use transformers,
-    # you may need additional dependencies not listed in the snippet.
     ```
 
-### Running the Application
+### 🏃 Running the Application
 
-Use `uvicorn` to start the FastAPI server:
+Start the server using Uvicorn. The `--reload` flag is recommended for local development.
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-The API should now be accessible at `http://localhost:8000`.
+The API documentation (Swagger UI) will be live at `http://localhost:8000/docs`.
 
-### Key Endpoints
+### 🔗 Key API Endpoint
 
-| Endpoint | Method | Function | Payload/Body |
+| Endpoint | Method | Purpose | Required Body |
 | :--- | :--- | :--- | :--- |
+| `/analyze` | `POST` | Primary AI Analysis | `{"text": "Your student message here."}` |
 | `/` | `GET` | Health Check | None |
-| `/analyze` | `POST` | Primary analysis endpoint | `{"text": "Your student message here."}` |
