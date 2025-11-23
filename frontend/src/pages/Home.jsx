@@ -4,8 +4,8 @@ import ChatBubble from "../components/ChatBubble";
 import axios from "axios";
 import { motion } from "framer-motion";
 
-const BACKEND_URL = "http://127.0.0.1:8000/analyze";
-const COUNSELLOR_PHONE = "+91-XXXXXXXXXX";
+const BACKEND_URL = "https://ai-counselling-back.onrender.com/analyze";
+const COUNSELLOR_PHONE = "+91-8832459XXX";
 
 export default function Home() {
   const [messages, setMessages] = useState([
